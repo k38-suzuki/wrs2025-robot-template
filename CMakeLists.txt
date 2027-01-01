@@ -1,12 +1,13 @@
-find_package(ament_cmake QUIET)
-if(ament_cmake_FOUND)
-  find_package(ament_cmake REQUIRED)
-  find_package(rclcpp REQUIRED)
-  find_package(geometry_msgs REQUIRED)
-  find_package(sensor_msgs REQUIRED)
-  add_subdirectory(controller)
-else()
-  message(STATUS "ament_cmake not found.")
-endif()
+cmake_minimum_required(VERSION 3.8)
+project(wrs2025_robot_template)
 
-install(DIRECTORY model project DESTINATION ${CNOID_SHARE_SUBDIR}/WRS2025)
+find_package(ament_cmake REQUIRED)
+find_package(choreonoid REQUIRED)
+
+set(CMAKE_CXX_STANDARD ${CHOREONOID_CXX_STANDARD})
+
+add_subdirectory(controller)
+
+install(DIRECTORY model project DESTINATION share/${PROJECT_NAME})
+
+ament_package()
